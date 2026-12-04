@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Cast Iron Men's Meeting — Faith • Brotherhood • Strength</title>
+  <meta name="description" content="Cast Iron Men's Meeting gathers every 3rd Thursday from 6:00 PM to 8:00 PM. View this month's host church, get directions, add to calendar, open meeting materials, and RSVP.">
+  <meta name="theme-color" content="#090b0e">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Phone App / PWA Metadata (Android & iOS) -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cast Iron">
+
+  <!-- Open Graph / SMS & Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cast Iron Men's Meeting">
+  <meta property="og:description" content="Faith • Brotherhood • Strength — Every 3rd Thursday, 6:00 PM – 8:00 PM. Directions, meeting materials, calendar sync, and RSVP.">
+  <meta property="og:url" content="https://profjoelnewman.github.io/castironmm/">
+  <meta property="og:image" content="https://profjoelnewman.github.io/castironmm/icons/og-share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cast Iron Men's Meeting">
+  <meta name="twitter:description" content="Faith • Brotherhood • Strength — Every 3rd Thursday, 6:00 PM – 8:00 PM.">
+  <meta name="twitter:image" content="https://profjoelnewman.github.io/castironmm/icons/og-share.png">
+
+  <!-- Typography (gracefully falls back offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Oswald:wght@500;600;700&family=Roboto+Condensed:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+  <!-- Sticky Forged Top Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand-link" data-nav-view="home" aria-label="Cast Iron Men's Meeting Home">
+        <img src="./icons/icon-192.png" alt="Cast Iron Men's Meeting Emblem" class="brand-emblem" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">CAST IRON</span>
+          <span class="brand-sub">Men's Meeting</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-pill is-active" data-nav-view="home" aria-current="page">Home</button>
+        <button type="button" class="nav-pill" data-nav-view="why">Why a Men's Group</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="header-btn" id="open-install-btn" aria-haspopup="dialog" aria-controls="app-modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+          </svg>
+          <span id="header-install-label">Phone App</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Offline Status Ribbon -->
+  <div id="offline-banner" class="status-banner" role="status" aria-live="polite">
+    Offline mode — showing the latest saved meeting schedule and host church details.
+  </div>
+
+  <main class="app-main">
+    <!-- ====================================================================
+         VIEW 1: HOME
+         ==================================================================== -->
+    <section id="view-home" class="view-panel is-active" aria-label="Home">
+      <!-- Hero & Live Countdown -->
+      <article class="steel-panel rivets hero-forge">
+        <span class="rivet rivet--tl" aria-hidden="true"></span>
+        <span class="rivet rivet--tr" aria-hidden="true"></span>
+        <span class="rivet rivet--bl" aria-hidden="true"></span>
+        <span class="rivet rivet--br" aria-hidden="true"></span>
+
+        <div class="hero-emblem-wrap">
+          <img src="./icons/icon-192.png" alt="Cast Iron Interlocking Rings & Anvil" class="hero-emblem" width="96" height="96">
+        </div>
+
+        <div>
+          <span class="eyebrow eyebrow--center" id="hero-eyebrow">Faith • Brotherhood • Strength</span>
+          <h1 class="hero-title">CAST IRON</h1>
+          <h2 class="hero-subtitle">Men's Meeting</h2>
+        </div>
+
+        <div class="next-meeting-pill">
+          <span class="meeting-cadence-tag">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="meeting-status-badge">Every 3rd Thursday • 6:00 PM – 8:00 PM</span>
+          </span>
+          <p class="next-meeting-date" id="next-meeting-date">Calculating next meeting date...</p>
+        </div>
+
+        <div class="countdown-wrap" id="timer-container" aria-label="Countdown to next meeting">
+          <div class="countdown-grid">
+            <div class="count-box">
+              <span class="count-num" id="days">00</span>
+              <span class="count-label">Days</span>
+            </div>
+            <div class="count-box">
+              <span class="count-num" id="hours">00</span>
+              <span class="count-label">Hours</span>
+            </div>
+            <div class="count-box">
+              <span class="count-num" id="minutes">00</span>
+              <span class="count-label">Mins</span>
+            </div>
+            <div class="count-box">
+              <span class="count-num" id="seconds">00</span>
+              <span class="count-label">Secs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="in-progress-box" id="in-progress-container" role="status" aria-live="polite">
+          <p class="in-progress-title">CURRENTLY IN PROGRESS</p>
+          <p class="in-progress-sub">The forge is hot. Join us inside.</p>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfsXYoC61tC44UgHByUdbZaqpt4HgW8CUxPsPfNcjxkbWVCtg/viewform"
+             target="_blank" rel="noopener noreferrer"
+             class="btn btn--ember" id="hero-rsvp-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>Get Sharpened (RSVP)</span>
+          </a>
+          <a href="#location" class="btn btn--steel" id="hero-location-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>This Month's Location</span>
+          </a>
+        </div>
+      </article>
+
+      <div class="section-stack">
+        <!-- Optional Monthly Announcement Card (controlled via data/meeting.json) -->
+        <article class="steel-panel announcement-panel" id="announcement-panel" aria-live="polite">
+          <div class="announcement-inner">
+            <span class="eyebrow" id="announcement-badge">This Month</span>
+            <h3 class="announcement-title" id="announcement-title"></h3>
+            <p class="announcement-body" id="announcement-body"></p>
+          </div>
+        </article>
+
+        <!-- Monthly Host Church Location Card -->
+        <article class="steel-panel rivets location-panel" id="location">
+          <span class="rivet rivet--tl" aria-hidden="true"></span>
+          <span class="rivet rivet--tr" aria-hidden="true"></span>
+          <span class="rivet rivet--bl" aria-hidden="true"></span>
+          <span class="rivet rivet--br" aria-hidden="true"></span>
+
+          <div class="location-head">
+            <div>
+              <span class="eyebrow">Our Meeting Place • This Month's Host</span>
+              <h3 class="section-title" id="location-name">Life Fellowship Church</h3>
+              <p class="location-address-line" id="location-address">1420 Courtland Blvd • Deltona, Florida 32738</p>
+              <p class="location-notes" id="location-notes">Free parking on site • Doors open at 5:45 PM</p>
+            </div>
+            <div>
+              <button type="button" class="btn btn--ghost" id="copy-address-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span>Copy Address</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              id="location-map-iframe"
+              class="map-iframe"
+              title="Map showing this month's Cast Iron Men's Meeting host church"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Life+Fellowship+Church%2C+1420+Courtland+Blvd%2C+Deltona%2C+Florida+32738&amp;t=m&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed">
+            </iframe>
+            <div class="map-offline-fallback" id="map-offline-fallback">
+              <span class="eyebrow">Map Preview Unavailable Offline</span>
+              <h4 id="fallback-location-name">Life Fellowship Church</h4>
+              <p id="fallback-location-address">1420 Courtland Blvd, Deltona, Florida 32738</p>
+              <p style="font-size:0.88rem;color:var(--text-muted);">Select Get Directions below once connected to open maps.</p>
+            </div>
+          </div>
+
+          <div class="location-caption-bar">
+            <span id="location-caption-text">Life Fellowship Church — 1420 Courtland Blvd, Deltona, Florida 32738</span>
+            <span style="color:var(--gold);font-weight:700;">Tap Get Directions for turn-by-turn navigation</span>
+          </div>
+
+          <div class="location-actions">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ember" id="directions-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+              </svg>
+              <span>Get Directions</span>
+            </a>
+
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--steel" id="apple-maps-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Apple Maps</span>
+            </a>
+
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn--steel" id="calendar-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <span>Google Calendar</span>
+            </a>
+
+            <button type="button" class="btn btn--steel" id="ics-download-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Phone Cal (.ics)</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- The Mandate & The Mission -->
+        <div class="two-col-grid">
+          <article class="steel-panel rivets card-pad">
+            <span class="rivet rivet--tl" aria-hidden="true"></span>
+            <span class="rivet rivet--tr" aria-hidden="true"></span>
+            <span class="rivet rivet--bl" aria-hidden="true"></span>
+            <span class="rivet rivet--br" aria-hidden="true"></span>
+
+            <span class="eyebrow">The Mandate</span>
+            <h3 class="card-heading">Iron Sharpens Iron</h3>
+
+            <blockquote class="scripture-block">
+              <p class="scripture-quote">“As iron sharpens iron, so one person sharpens another.”</p>
+              <cite class="scripture-ref">Proverbs 27:17</cite>
+            </blockquote>
+
+            <blockquote class="scripture-block">
+              <p class="scripture-quote">“And let us not neglect our meeting together, as some people do, but encourage one another...”</p>
+              <cite class="scripture-ref">Hebrews 10:25</cite>
+            </blockquote>
+          </article>
+
+          <article class="steel-panel rivets card-pad">
+            <span class="rivet rivet--tl" aria-hidden="true"></span>
+            <span class="rivet rivet--tr" aria-hidden="true"></span>
+            <span class="rivet rivet--bl" aria-hidden="true"></span>
+            <span class="rivet rivet--br" aria-hidden="true"></span>
+
+            <span class="eyebrow">The Mission</span>
+            <h3 class="card-heading">Forged Together</h3>
+
+            <ul class="mission-list">
+              <li class="mission-item">
+                <span class="mission-icon" aria-hidden="true">◆</span>
+                <p><strong>Brotherhood:</strong> No man is built to fight alone. We stand shoulder-to-shoulder in a culture that isolates men.</p>
+              </li>
+              <li class="mission-item">
+                <span class="mission-icon" aria-hidden="true">⚡</span>
+                <p><strong>Accountability:</strong> Iron needs friction to sharpen. We challenge each other to be better husbands, fathers, and leaders.</p>
+              </li>
+              <li class="mission-item">
+                <span class="mission-icon" aria-hidden="true">✓</span>
+                <p><strong>Strength:</strong> We dive into the Word to strip away weakness and forge spiritual resilience.</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Prepare & Commit Cards -->
+        <div class="two-col-grid" id="action-cards">
+          <article class="steel-panel rivets card-pad">
+            <span class="rivet rivet--tl" aria-hidden="true"></span>
+            <span class="rivet rivet--tr" aria-hidden="true"></span>
+            <span class="rivet rivet--bl" aria-hidden="true"></span>
+            <span class="rivet rivet--br" aria-hidden="true"></span>
+
+            <span class="eyebrow">Prepare</span>
+            <h3 class="card-heading">Meeting Materials</h3>
+            <p class="action-card-desc">Access the official resources and review the material before the meeting.</p>
+            <a href="https://drive.google.com/drive/folders/1DGUwLsmP4dKDmwcjYfBI-5pBtCf_EoFa?usp=drive_link"
+               target="_blank" rel="noopener noreferrer"
+               class="btn btn--ember btn--full" id="resources-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>Open Resources</span>
+            </a>
+          </article>
+
+          <article class="steel-panel rivets card-pad">
+            <span class="rivet rivet--tl" aria-hidden="true"></span>
+            <span class="rivet rivet--tr" aria-hidden="true"></span>
+            <span class="rivet rivet--bl" aria-hidden="true"></span>
+            <span class="rivet rivet--br" aria-hidden="true"></span>
+
+            <span class="eyebrow">Commit</span>
+            <h3 class="card-heading">Claim Your Spot</h3>
+            <p class="action-card-desc">RSVP so we can prepare the space, materials, and supplies for everyone.</p>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfsXYoC61tC44UgHByUdbZaqpt4HgW8CUxPsPfNcjxkbWVCtg/viewform"
+               target="_blank" rel="noopener noreferrer"
+               class="btn btn--ember btn--full" id="rsvp-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="8.5" cy="7" r="4"></circle>
+                <line x1="20" y1="8" x2="20" y2="14"></line>
+                <line x1="23" y1="11" x2="17" y2="11"></line>
+              </svg>
+              <span>Get Sharpened</span>
+            </a>
+          </article>
+        </div>
+
+        <!-- Bridge to Why a Men's Group -->
+        <article class="steel-panel story-bridge">
+          <div>
+            <span class="eyebrow">Why Every Man Needs the Forge</span>
+            <h3>Why a Men's Group?</h3>
+            <p>Read the Law of the Fire and the tactical blueprint behind Cast Iron brotherhood, accountability, and refinement.</p>
+          </div>
+          <button type="button" class="btn btn--steel" data-nav-view="why">
+            <span>Read Why We Gather</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </article>
+
+        <!-- Partner Churches -->
+        <article class="steel-panel partners-panel">
+          <span class="eyebrow eyebrow--center">Proudly Partnering With</span>
+          <div class="partners-row" id="partners-list">
+            <a href="https://deltonanaz.com" target="_blank" rel="noopener noreferrer" class="partner-link">
+              <span>Deltona Nazarene Church</span>
+            </a>
+            <span class="partner-diamond" aria-hidden="true">◆</span>
+            <a href="https://www.delandnaz.com" target="_blank" rel="noopener noreferrer" class="partner-link">
+              <span>DeLand Nazarene Church</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: WHY A MEN'S GROUP
+         ==================================================================== -->
+    <section id="view-why" class="view-panel" aria-label="Why a Men's Group">
+      <article class="steel-panel rivets why-hero">
+        <span class="rivet rivet--tl" aria-hidden="true"></span>
+        <span class="rivet rivet--tr" aria-hidden="true"></span>
+        <span class="rivet rivet--bl" aria-hidden="true"></span>
+        <span class="rivet rivet--br" aria-hidden="true"></span>
+
+        <span class="eyebrow eyebrow--center">Forging Men of Purpose</span>
+        <h1 class="why-display">CAST <span class="forge-glow-word">IRON</span></h1>
+
+        <div class="iron-plate-quote">
+          <blockquote>“As iron sharpens iron, so one person sharpens another.”</blockquote>
+          <span class="engraved-ref">PROVERBS 27:17</span>
+          <p class="iron-plate-lead">
+            A blade left untouched grows dull, rusts, and loses its purpose. Men are the same.
+            We were not created to fight the battles of life alone. We need the friction, the sparks,
+            and the heat of brotherhood to stay sharp.
+          </p>
+        </div>
+      </article>
+
+      <div class="section-stack">
+        <!-- The Mandate & The Law of the Fire -->
+        <article class="steel-panel rivets fire-section">
+          <span class="rivet rivet--tl" aria-hidden="true"></span>
+          <span class="rivet rivet--tr" aria-hidden="true"></span>
+          <span class="rivet rivet--bl" aria-hidden="true"></span>
+          <span class="rivet rivet--br" aria-hidden="true"></span>
+
+          <div class="fire-grid">
+            <div>
+              <span class="eyebrow">The Mandate</span>
+              <h2 class="section-title">Not Forsaking the Assembling Together</h2>
+              <blockquote class="scripture-block" style="margin-top:18px;">
+                <p class="scripture-quote">
+                  “And let us consider how we may spur one another on toward love and good deeds,
+                  not giving up meeting together, as some are in the habit of doing, but encouraging one another...”
+                </p>
+                <cite class="scripture-ref">HEBREWS 10:24–25</cite>
+              </blockquote>
+            </div>
+
+            <div class="fire-card">
+              <div class="fire-card-head">
+                <svg class="fire-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M33 6C35 16 46 21 46 35C46 45.5 38.8 54 31 54C21.5 54 15 46.8 15 37.5C15 29.5 20.5 23.8 23.5 19.5C23.5 24 26 26.5 28 27.5C26.5 20 29 12 33 6Z"
+                        fill="rgba(255,106,0,0.22)" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"></path>
+                  <path d="M32 28C33.5 33 38 35.5 38 41.5C38 46.2 34.8 49.5 31.2 49.5C27.2 49.5 24.5 46.5 24.5 42.3C24.5 38.5 27.5 35.5 29 33.5C29 35.8 30.2 37 31 37.5C30.4 34 31 30.5 32 28Z"
+                        fill="rgba(255,176,32,0.35)" stroke="#ffb020" stroke-width="2" stroke-linejoin="round"></path>
+                  <ellipse cx="31.5" cy="56.5" rx="18" ry="3.5" fill="rgba(255,106,0,0.25)"></ellipse>
+                </svg>
+                <h3>The Law of the Fire</h3>
+              </div>
+              <p>
+                A single coal pulled from the fire, no matter how hot, quickly turns gray, cold, and dead.
+                The world isolates men, telling us to handle it alone. But isolation is the enemy of growth
+                and the playground of defeat.
+              </p>
+              <p>
+                When you pile the coals together, they ignite one another. They share heat, they burn brighter,
+                and they become a fire that cannot be easily extinguished.
+                <span class="fire-highlight">We are forged in the fires of brotherhood. You cannot stay hot on your own.</span>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Why We Gather: 3 Pillars -->
+        <div>
+          <div class="blueprint-header">
+            <span class="eyebrow eyebrow--center">Tactical Blueprint</span>
+            <h2 class="section-title">Why We Gather</h2>
+            <p>It's not just talk. It's tactical. Here is the practical blueprint for why every man needs the forge.</p>
+          </div>
+
+          <div class="three-col-grid">
+            <article class="steel-panel rivets pillar-card">
+              <span class="rivet rivet--tl" aria-hidden="true"></span>
+              <span class="rivet rivet--tr" aria-hidden="true"></span>
+              <span class="rivet rivet--bl" aria-hidden="true"></span>
+              <span class="rivet rivet--br" aria-hidden="true"></span>
+              <span class="pillar-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+              </span>
+              <h3>Accountability</h3>
+              <p>Guarding our blind spots. The enemy attacks where you aren't looking. We stand shoulder-to-shoulder, watching each other's backs against the battles of life, family, and faith.</p>
+            </article>
+
+            <article class="steel-panel rivets pillar-card">
+              <span class="rivet rivet--tl" aria-hidden="true"></span>
+              <span class="rivet rivet--tr" aria-hidden="true"></span>
+              <span class="rivet rivet--bl" aria-hidden="true"></span>
+              <span class="rivet rivet--br" aria-hidden="true"></span>
+              <span class="pillar-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </span>
+              <h3>Brotherhood</h3>
+              <p>Shared heat, shared burdens. The forge is a place where masks come off, pretenses drop, and real men show up exactly as they are to carry the weight together.</p>
+            </article>
+
+            <article class="steel-panel rivets pillar-card">
+              <span class="rivet rivet--tl" aria-hidden="true"></span>
+              <span class="rivet rivet--tr" aria-hidden="true"></span>
+              <span class="rivet rivet--bl" aria-hidden="true"></span>
+              <span class="rivet rivet--br" aria-hidden="true"></span>
+              <span class="pillar-icon-badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </span>
+              <h3>Refinement</h3>
+              <p>Pounding out the impurities. We don't just gather to feel good; we gather to get better. Calling each other to a higher standard of living, leading, and serving.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Ready to Step Into the Forge CTA -->
+        <article class="steel-panel story-bridge">
+          <div>
+            <span class="eyebrow">Step Into the Forge</span>
+            <h3>Join Us at the Next Meeting</h3>
+            <p id="why-next-summary">See this month's host church, countdown, meeting materials, and claim your spot.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn--steel" data-nav-view="home">
+              <span>Meeting &amp; Location</span>
+            </button>
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfsXYoC61tC44UgHByUdbZaqpt4HgW8CUxPsPfNcjxkbWVCtg/viewform"
+               target="_blank" rel="noopener noreferrer"
+               class="btn btn--ember" id="why-rsvp-link">
+              <span>Get Sharpened</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified Footer -->
+  <footer class="site-footer">
+    <p class="footer-brand">CAST IRON</p>
+    <p class="footer-copy">&copy; <span id="footer-year">2026</span> Cast Iron Men's Meeting. Stay Sharp. Never Cool Down.</p>
+    <p class="footer-meta" id="footer-sync-meta">Monthly host schedule synced automatically</p>
+  </footer>
+
+  <!-- Mobile Native Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+    <button type="button" class="bottom-tab is-active" data-nav-view="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Home</span>
+    </button>
+
+    <button type="button" class="bottom-tab" data-nav-view="why">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 2c1 4 6 6.5 6 12a6 6 0 1 1-12 0c0-3 2-5.5 3.5-7.5 0 2 1.2 3 2.5 3.5-.7-2.8-.2-5.8 0-8z"></path>
+      </svg>
+      <span>Why Join</span>
+    </button>
+
+    <a href="https://drive.google.com/drive/folders/1DGUwLsmP4dKDmwcjYfBI-5pBtCf_EoFa?usp=drive_link"
+       target="_blank" rel="noopener noreferrer"
+       class="bottom-tab" id="mobile-resources-tab">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span>Materials</span>
+    </a>
+
+    <button type="button" class="bottom-tab" id="mobile-app-tab" aria-haspopup="dialog" aria-controls="app-modal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+      </svg>
+      <span>App &amp; Share</span>
+    </button>
+  </nav>
+
+  <!-- Install Phone App & Share Modal -->
+  <div class="modal-backdrop" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h3 class="modal-title" id="modal-title">Get the Cast Iron Phone App</h3>
+        <button type="button" class="modal-close" id="close-modal-btn" aria-label="Close dialog">&times;</button>
+      </div>
+
+      <div class="install-box" id="install-dynamic-area">
+        <h4>Install on Your Home Screen</h4>
+        <p style="margin:0 0 12px;">
+          Install Cast Iron right on your phone for instant one-tap access, offline viewing, and automatic monthly location updates — no App Store download needed.
+        </p>
+
+        <!-- Native Android/Chrome Install Prompt Button -->
+        <button type="button" class="btn btn--ember btn--full" id="native-install-btn" hidden>
+          <span>Install Cast Iron App</span>
+        </button>
+
+        <!-- Already Installed Confirmation -->
+        <div class="installed-badge" id="already-installed-badge" hidden>
+          <span>✓ Installed as a Phone App</span>
+        </div>
+
+        <!-- iPhone / Safari Step-by-Step Guide -->
+        <div id="ios-install-guide" hidden>
+          <p style="margin:0 0 6px;color:var(--text-primary);font-weight:700;">On iPhone / iPad (Safari):</p>
+          <ol class="install-steps">
+            <li>Tap the <strong>Share</strong> icon (square with upward arrow) at the bottom of Safari.</li>
+            <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+            <li>Tap <strong>Add</strong> in the top-right corner.</li>
+          </ol>
+        </div>
+
+        <!-- Generic Browser Guide -->
+        <div id="generic-install-guide">
+          <p style="margin:0 0 6px;color:var(--text-primary);font-weight:700;">Quick Install Steps:</p>
+          <ol class="install-steps">
+            <li><strong>iPhone (Safari):</strong> Tap <em>Share</em> &rarr; <em>Add to Home Screen</em>.</li>
+            <li><strong>Android (Chrome):</strong> Tap the <em>&#8942;</em> menu &rarr; <em>Install app</em> or <em>Add to Home screen</em>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="install-box" style="margin-bottom:0;">
+        <h4>Invite a Brother</h4>
+        <p style="margin:0 0 12px;">Share the app link and this month's meeting details with another man.</p>
+        <div class="share-actions">
+          <button type="button" class="btn btn--ember" id="share-app-btn">
+            <span>Share Invite</span>
+          </button>
+          <button type="button" class="btn btn--steel" id="copy-link-btn">
+            <span>Copy Link</span>
+          </button>
+        </div>
+
+        <div class="qr-card" id="qr-card">
+          <img src="./icons/site-qr.png" alt="QR Code for Cast Iron Men's Meeting App" id="qr-image" width="164" height="164">
+          <p id="qr-url-label">https://profjoelnewman.github.io/castironmm/</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/app.js" defer></script>
+</body>
+</html>

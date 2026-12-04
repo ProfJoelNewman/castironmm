@@ -1,0 +1,63 @@
+{
+  "id": "./",
+  "name": "Cast Iron Men's Meeting",
+  "short_name": "Cast Iron",
+  "description": "Faith • Brotherhood • Strength — Monthly men's fellowship meeting every 3rd Thursday at 6:00 PM. Live countdown, monthly host church directions, calendar sync, meeting materials, and RSVP.",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#090b0e",
+  "theme_color": "#090b0e",
+  "categories": ["lifestyle", "social"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Meeting Location & Map",
+      "short_name": "Location",
+      "description": "Jump straight to this month's host church and directions",
+      "url": "./index.html#location",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Why a Men's Group",
+      "short_name": "Why Join",
+      "description": "The Law of the Fire and our tactical blueprint for brotherhood",
+      "url": "./index.html#why-a-mens-group",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Resources & RSVP",
+      "short_name": "RSVP",
+      "description": "Access meeting materials and claim your spot",
+      "url": "./index.html#action-cards",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
