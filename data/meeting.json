@@ -1,0 +1,65 @@
+{
+  "updatedAt": "2026-12-04",
+  "site": {
+    "title": "Cast Iron Men's Meeting",
+    "tagline": "Faith • Brotherhood • Strength",
+    "shareUrl": "https://profjoelnewman.github.io/castironmm/"
+  },
+  "schedule": {
+    "rule": "third-thursday",
+    "overrideDate": null,
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "timeZone": "America/New_York",
+    "cadenceLabel": "Every 3rd Thursday • 6:00 PM – 8:00 PM"
+  },
+  "location": {
+    "name": "Life Fellowship Church",
+    "street": "1420 Courtland Blvd",
+    "city": "Deltona",
+    "state": "Florida",
+    "zip": "32738",
+    "notes": "Free parking on site • Doors open at 5:45 PM",
+    "mapQuery": "Life Fellowship Church, 1420 Courtland Blvd, Deltona, Florida 32738"
+  },
+  "announcement": {
+    "enabled": false,
+    "badge": "This Month",
+    "title": "",
+    "body": ""
+  },
+  "links": {
+    "resourcesUrl": "https://drive.google.com/drive/folders/1DGUwLsmP4dKDmwcjYfBI-5pBtCf_EoFa?usp=drive_link",
+    "rsvpUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfsXYoC61tC44UgHByUdbZaqpt4HgW8CUxPsPfNcjxkbWVCtg/viewform"
+  },
+  "partners": [
+    {
+      "name": "Deltona Nazarene Church",
+      "url": "https://deltonanaz.com"
+    },
+    {
+      "name": "DeLand Nazarene Church",
+      "url": "https://www.delandnaz.com"
+    }
+  ],
+  "savedVenues": [
+    {
+      "id": "life-fellowship",
+      "name": "Life Fellowship Church",
+      "street": "1420 Courtland Blvd",
+      "city": "Deltona",
+      "state": "Florida",
+      "zip": "32738",
+      "notes": "Free parking on site • Doors open at 5:45 PM"
+    },
+    {
+      "id": "deland-nazarene",
+      "name": "DeLand Nazarene Church",
+      "street": "913 E New York Ave",
+      "city": "DeLand",
+      "state": "Florida",
+      "zip": "32724",
+      "notes": "Free parking on site • Doors open at 5:45 PM"
+    }
+  ]
+}
